@@ -1,3 +1,13 @@
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description: "The terms governing your use of Nyvvo's website, AI automation services, and consultations.",
+  alternates: {
+    canonical: "/terms",
+  },
+}
+
 export default function TermsPage() {
   return (
     <main className="min-h-screen pt-28 px-6">

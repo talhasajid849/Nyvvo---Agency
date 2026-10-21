@@ -11,7 +11,11 @@ const _inter = Inter({ subsets: ["latin"] });
 const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "939106139167358";
 
 export const metadata: Metadata = {
-  title: "Nyvvo | AI Automation Agency - Secure. Smart. Automated.",
+  metadataBase: new URL("https://nyvvo.com"),
+  title: {
+    default: "Nyvvo | AI Automation Agency - Secure. Smart. Automated.",
+    template: "%s | Nyvvo",
+  },
   description:
     "Nyvvo builds intelligent AI assistants and workflow systems that automatically handle calls, chats, bookings, and business operations 24/7. Transform your business with enterprise-grade AI automation.",
   generator: "Nyvvo",
@@ -29,6 +33,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Nyvvo" }],
   creator: "Nyvvo",
   publisher: "Nyvvo",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -43,7 +50,8 @@ export const metadata: Metadata = {
     title: "Nyvvo | AI Automation Agency",
     description:
       "Transform your business with enterprise-grade AI automation. Secure. Smart. Automated.",
-    creator: "@nyvvo",
+    site: "@AiNyvvo",
+    creator: "@AiNyvvo",
   },
   robots: {
     index: true,
@@ -60,20 +68,41 @@ export const metadata: Metadata = {
     icon: [
       {
         url: "/favIcon.svg",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/favIcon.svg",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/favIcon.svg",
         type: "image/svg+xml",
       },
+      {
+        url: "/icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        url: "/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
     ],
-    apple: "/favIcon.svg",
+    apple: "/apple-touch-icon.png",
   },
 };
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Nyvvo",
+  url: "https://nyvvo.com",
+  logo: "https://nyvvo.com/icon-512.png",
+  description:
+    "Nyvvo builds intelligent AI assistants and workflow systems that automatically handle calls, chats, bookings, and business operations 24/7.",
+  email: "hello@nyvvo.com",
+  sameAs: ["https://x.com/AiNyvvo"],
+}
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Nyvvo",
+  url: "https://nyvvo.com",
+}
 
 export const viewport: Viewport = {
   themeColor: [
@@ -95,6 +124,14 @@ export default function RootLayout({
         <link
           rel="stylesheet"
           href="https://assets.calendly.com/assets/external/widget.css"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body className="font-sans antialiased">

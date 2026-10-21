@@ -1,3 +1,13 @@
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "How Nyvvo collects, uses, and protects your data across our website and AI automation services.",
+  alternates: {
+    canonical: "/privacy",
+  },
+}
+
 export default function PrivacyPage() {
   return (
     <main className="min-h-screen pt-28 px-6">

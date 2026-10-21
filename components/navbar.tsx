@@ -9,11 +9,12 @@ import { cn } from "@/lib/utils";
 import { CalendlyPopupButton } from "./ui/calendly-popup-button";
 
 const navItems = [
-  { label: "Services", href: "#services" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Integrations", href: "#integrations" },
-  // { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Services", href: "/#services" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Integrations", href: "/#integrations" },
+  // { label: "Pricing", href: "/#pricing" },
+  { label: "Work", href: "/work" },
+  { label: "FAQ", href: "/faq" },
 ];
 
 export function Navbar() {
@@ -91,7 +92,7 @@ export function Navbar() {
               </Button>
             )} */}
             <Button variant="ghost" asChild>
-              <Link href="#contact">Contact</Link>
+              <Link href="/#contact">Contact</Link>
             </Button>
             <CalendlyPopupButton className="rounded-full px-6">
               Book Call
@@ -150,7 +151,7 @@ export function Navbar() {
             ))}
             <div className="flex flex-col gap-2 pt-4 border-t border-border">
               <Button variant="ghost" asChild className="justify-start">
-                <Link href="#contact">Contact</Link>
+                <Link href="/#contact">Contact</Link>
               </Button>
               <CalendlyPopupButton className="rounded-full">
                 Book Call

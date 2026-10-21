@@ -6,15 +6,16 @@ import Image from "next/image"
 
 const footerLinks = {
   product: [
-    { label: "Features", href: "#services" },
-    { label: "Integrations", href: "#integrations" },
-    // { label: "Pricing", href: "#pricing" },
+    { label: "Features", href: "/#services" },
+    { label: "Integrations", href: "/#integrations" },
+    { label: "Case Studies", href: "/work" },
+    // { label: "Pricing", href: "/#pricing" },
     { label: "Changelog", href: "#" },
   ],
   company: [
     { label: "About", href: "#" },
     { label: "Blog", href: "#" },
-    { label: "Contact", href: "#contact" },
+    { label: "Contact", href: "/#contact" },
   ],
   resources: [
     { label: "Documentation", href: "#" },
@@ -23,7 +24,7 @@ const footerLinks = {
   ],
   legal: [
     { label: "Privacy", href: "/privacy" },
-    { label: "Terms", href: "/term" },
+    { label: "Terms", href: "/terms" },
     { label: "Security", href: "#" },
   ],
 }
