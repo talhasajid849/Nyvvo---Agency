@@ -1,40 +1,44 @@
-"use client"
+"use client";
 
-import React from "react"
+import React from "react";
 
-import { useRef, useState } from "react"
-import { useInView } from "@/hooks/use-in-view"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { Mail, Phone, MapPin, Send, Loader2 } from "lucide-react"
+import { useRef, useState } from "react";
+import { useInView } from "@/hooks/use-in-view";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Mail, Phone, MapPin, Send, Loader2 } from "lucide-react";
 
 declare global {
   interface Window {
-    fbq?: (...args: unknown[]) => void
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
 export function ContactSection() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const isInView = useInView(sectionRef, { threshold: 0.1 })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sectionRef, { threshold: 0.1 });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+    e.preventDefault();
+    setIsSubmitting(true);
     // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-    window.fbq?.("track", "Contact")
-    setIsSubmitting(false)
-    setIsSubmitted(true)
-  }
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    window.fbq?.("track", "Contact");
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+  };
 
   return (
-    <section ref={sectionRef} className="relative py-24 lg:py-32 bg-muted/50" id="contact">
+    <section
+      ref={sectionRef}
+      className="relative py-24 lg:py-32 bg-muted/50"
+      id="contact"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left Content */}
@@ -42,7 +46,9 @@ export function ContactSection() {
             <span
               className={cn(
                 "inline-block text-sm font-medium text-primary mb-4 transition-all duration-700",
-                isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                isInView
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-4",
               )}
             >
               Get In Touch
@@ -50,7 +56,9 @@ export function ContactSection() {
             <h2
               className={cn(
                 "text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6 transition-all duration-700 delay-100 text-balance",
-                isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                isInView
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-4",
               )}
             >
               Let{"'"}s Build Something Amazing Together
@@ -58,7 +66,9 @@ export function ContactSection() {
             <p
               className={cn(
                 "text-lg text-muted-foreground mb-8 transition-all duration-700 delay-200 text-pretty",
-                isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                isInView
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-4",
               )}
             >
               Have a question or ready to get started? Reach out and our team
@@ -70,7 +80,9 @@ export function ContactSection() {
               <div
                 className={cn(
                   "flex items-center gap-4 transition-all duration-700 delay-300",
-                  isInView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
+                  isInView
+                    ? "opacity-100 translate-x-0"
+                    : "opacity-0 -translate-x-4",
                 )}
               >
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -90,7 +102,9 @@ export function ContactSection() {
               <div
                 className={cn(
                   "flex items-center gap-4 transition-all duration-700 delay-400",
-                  isInView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
+                  isInView
+                    ? "opacity-100 translate-x-0"
+                    : "opacity-0 -translate-x-4",
                 )}
               >
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -102,7 +116,7 @@ export function ContactSection() {
                     href="tel:+1234567890"
                     className="font-medium text-foreground hover:text-primary transition-colors"
                   >
-                    +1 (234) 567-890
+                    +1 (917) 920-9892
                   </a>
                 </div>
               </div>
@@ -110,7 +124,9 @@ export function ContactSection() {
               <div
                 className={cn(
                   "flex items-center gap-4 transition-all duration-700 delay-500",
-                  isInView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
+                  isInView
+                    ? "opacity-100 translate-x-0"
+                    : "opacity-0 -translate-x-4",
                 )}
               >
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -118,7 +134,9 @@ export function ContactSection() {
                 </div>
                 <div>
                   <div className="text-sm text-muted-foreground">Location</div>
-                  <span className="font-medium text-foreground">San Francisco, CA</span>
+                  <span className="font-medium text-foreground">
+                    San Francisco, CA
+                  </span>
                 </div>
               </div>
             </div>
@@ -128,7 +146,9 @@ export function ContactSection() {
           <div
             className={cn(
               "p-6 lg:p-8 rounded-2xl bg-card border border-border transition-all duration-700 delay-300",
-              isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+              isInView
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-8",
             )}
           >
             {isSubmitted ? (
@@ -148,9 +168,12 @@ export function ContactSection() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold text-card-foreground mb-2">Message Sent!</h3>
+                <h3 className="text-xl font-semibold text-card-foreground mb-2">
+                  Message Sent!
+                </h3>
                 <p className="text-muted-foreground">
-                  Thanks for reaching out. We{"'"}ll get back to you within 24 hours.
+                  Thanks for reaching out. We{"'"}ll get back to you within 24
+                  hours.
                 </p>
               </div>
             ) : (
@@ -230,5 +253,5 @@ export function ContactSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }
