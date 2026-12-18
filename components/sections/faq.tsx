@@ -15,10 +15,10 @@ export function FAQSection() {
     <section ref={sectionRef} className="relative py-24 lg:py-32" id="faq">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-14">
           <span
             className={cn(
-              "inline-block text-sm font-medium text-primary mb-4 transition-all duration-700",
+              "section-eyebrow mb-5 transition-all duration-700",
               isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
@@ -26,58 +26,79 @@ export function FAQSection() {
           </span>
           <h2
             className={cn(
-              "text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6 transition-all duration-700 delay-100 text-balance",
+              "text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-5 transition-all duration-700 delay-100 text-balance",
               isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            Frequently Asked Questions
+            Frequently Asked{" "}
+            <span className="text-gradient-brand">Questions</span>
           </h2>
           <p
             className={cn(
-              "text-lg text-muted-foreground transition-all duration-700 delay-200 text-pretty",
+              "text-base sm:text-lg text-muted-foreground transition-all duration-700 delay-200 text-pretty",
               isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            Everything you need to know about Nyvvo and AI automation.
+            Everything you need to know about Nyvvo, deployment, security, and support.
           </p>
         </div>
 
         {/* FAQ Accordion */}
-        <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <div
-              key={faq.question}
-              className={cn(
-                "rounded-xl border border-border bg-card overflow-hidden transition-all duration-500",
-                isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              )}
-              style={{ transitionDelay: `${(index + 3) * 50}ms` }}
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full flex items-center justify-between p-6 text-left hover:bg-muted/50 transition-colors"
-                aria-expanded={openIndex === index}
-              >
-                <span className="font-medium text-card-foreground pr-4">{faq.question}</span>
-                <ChevronDown
-                  className={cn(
-                    "w-5 h-5 text-muted-foreground flex-shrink-0 transition-transform duration-300",
-                    openIndex === index && "rotate-180"
-                  )}
-                />
-              </button>
+        <div className="space-y-3.5">
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index
+            return (
               <div
+                key={faq.question}
                 className={cn(
-                  "overflow-hidden transition-all duration-300",
-                  openIndex === index ? "max-h-96" : "max-h-0"
+                  "rounded-2xl glass-surface overflow-hidden transition-all duration-300",
+                  isOpen
+                    ? "border-blue-400/40 shadow-[0_12px_36px_-16px_rgba(59,130,246,0.35)]"
+                    : "hover:border-white/20",
+                  isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                 )}
+                style={{ transitionDelay: `${(index + 2) * 45}ms` }}
               >
-                <div className="px-6 pb-6 text-muted-foreground leading-relaxed">
-                  {faq.answer}
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer hover:bg-white/[0.02] transition-colors"
+                  aria-expanded={isOpen}
+                >
+                  <span className="text-base sm:text-lg font-medium text-card-foreground">
+                    {faq.question}
+                  </span>
+                  <span
+                    className={cn(
+                      "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300",
+                      isOpen
+                        ? "bg-blue-500/20 text-sky-300"
+                        : "bg-white/[0.04] text-muted-foreground"
+                    )}
+                  >
+                    <ChevronDown
+                      className={cn(
+                        "w-4 h-4 transition-transform duration-300",
+                        isOpen && "rotate-180"
+                      )}
+                    />
+                  </span>
+                </button>
+                <div
+                  className={cn(
+                    "grid transition-all duration-300 ease-out",
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  )}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-5 sm:px-6 pb-6 pt-4 text-sm sm:text-base text-muted-foreground leading-relaxed border-t border-white/[0.06]">
+                      {faq.answer}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

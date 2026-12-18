@@ -8,31 +8,35 @@ import { MessageSquareText, Settings, Rocket, LineChart } from "lucide-react"
 const steps = [
   {
     number: "01",
+    duration: "Day 1–2",
     icon: MessageSquareText,
-    title: "Discovery Call",
+    title: "Discovery & Audit",
     description:
-      "We analyze your business processes, identify automation opportunities, and design a custom solution tailored to your needs.",
+      "We map your call, chat, and back-office bottlenecks, identify high-ROI automation wins, and design the target architecture.",
   },
   {
     number: "02",
+    duration: "Week 1–2",
     icon: Settings,
-    title: "Custom Build",
+    title: "Custom Engineering",
     description:
-      "Our team builds and trains your AI assistants, integrates with your existing tools, and configures automated workflows.",
+      "We build your AI agents, connect CRM, calendar, and payment APIs, and deploy securely on your own server or cloud.",
   },
   {
     number: "03",
+    duration: "Week 2–3",
     icon: Rocket,
-    title: "Launch & Train",
+    title: "Test & Launch",
     description:
-      "We deploy your system, run thorough testing, and fine-tune the AI to match your brand voice and processes perfectly.",
+      "Rigorous edge-case testing against real customer scenarios, voice/tone calibration, and live rollout with zero downtime.",
   },
   {
     number: "04",
+    duration: "Ongoing",
     icon: LineChart,
     title: "Scale & Optimize",
     description:
-      "Monitor performance in real-time, receive continuous improvements, and scale your automation as your business grows.",
+      "Continuous accuracy tuning, telemetry monitoring, and new workflow expansions as your operational volume grows.",
   },
 ]
 
@@ -43,20 +47,21 @@ export function HowItWorksSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-24 lg:py-32 bg-muted/50 overflow-hidden"
+      className="relative py-24 lg:py-32 overflow-hidden"
       id="how-it-works"
     >
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-      </div>
+      {/* Subtle horizontal ambient band */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-64 bg-blue-600/[0.04] blur-3xl"
+        aria-hidden="true"
+      />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
           <span
             className={cn(
-              "inline-block text-sm font-medium text-primary mb-4 transition-all duration-700",
+              "section-eyebrow mb-5 transition-all duration-700",
               isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
@@ -64,64 +69,64 @@ export function HowItWorksSection() {
           </span>
           <h2
             className={cn(
-              "text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6 transition-all duration-700 delay-100 text-balance",
+              "text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-5 transition-all duration-700 delay-100 text-balance",
               isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            From Concept to Automation in Weeks
+            From Concept to Production{" "}
+            <span className="text-gradient-brand">in Weeks</span>
           </h2>
           <p
             className={cn(
-              "text-lg text-muted-foreground transition-all duration-700 delay-200 text-pretty",
+              "text-base sm:text-lg text-muted-foreground transition-all duration-700 delay-200 text-pretty",
               isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            Our proven 4-step process ensures a smooth implementation with
-            minimal disruption to your operations.
+            A structured 4-stage delivery pipeline designed for speed, reliability, and
+            minimal disruption to your active team.
           </p>
         </div>
 
-        {/* Steps */}
+        {/* Timeline Steps */}
         <div className="relative">
-          {/* Connection Line - Desktop */}
-          {/* <div className="hidden lg:block absolute top-24 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-primary/20 via-primary/40 to-primary/20">
+          {/* Desktop animated progress rail */}
+          <div className="hidden lg:block absolute top-12 left-[8%] right-[8%] h-px bg-white/10">
             <div
               className={cn(
-                "absolute inset-0 bg-primary transition-all duration-1500 ease-out origin-left",
+                "h-full bg-gradient-to-r from-blue-500 via-sky-400 to-emerald-400 transition-all duration-1500 ease-out origin-left",
                 isInView ? "scale-x-100" : "scale-x-0"
               )}
             />
-          </div> */}
+          </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {steps.map((step, index) => (
               <div
                 key={step.number}
                 className={cn(
-                  "relative transition-all duration-700",
+                  "group relative rounded-2xl glass-surface glass-surface-hover p-6 transition-all duration-700",
                   isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 )}
-                style={{ transitionDelay: `${(index + 3) * 150}ms` }}
+                style={{ transitionDelay: `${(index + 2) * 120}ms` }}
               >
-                {/* Step Number & Icon */}
-                <div className="relative mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-card border border-border shadow-sm flex items-center justify-center mx-auto lg:mx-0 group hover:border-primary/50 hover:shadow-md transition-all duration-300">
-                    <step.icon className="w-7 h-7 text-primary" />
+                <div className="flex items-center justify-between mb-6">
+                  <div className="relative w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-sky-500/10 border border-blue-400/30 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <step.icon className="w-5 h-5 text-sky-400" />
+                    <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-blue-600 text-white font-[family-name:var(--font-mono)] text-[11px] font-bold flex items-center justify-center shadow-[0_0_14px_rgba(59,130,246,0.7)] ring-2 ring-[#071126]">
+                      {step.number}
+                    </span>
                   </div>
-                  <span className="absolute -top-2 -right-2 lg:right-auto lg:-left-2 w-8 h-8 rounded-full bg-primary text-primary-foreground text-sm font-bold flex items-center justify-center shadow-lg">
-                    {step.number}
+                  <span className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 font-[family-name:var(--font-mono)] text-[11px] text-muted-foreground">
+                    {step.duration}
                   </span>
                 </div>
 
-                {/* Content */}
-                <div className="text-center lg:text-left">
-                  <h3 className="text-xl font-semibold text-foreground mb-3">
-                    {step.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-2.5">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {step.description}
+                </p>
               </div>
             ))}
           </div>

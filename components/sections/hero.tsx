@@ -1,249 +1,387 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { Button } from "@/components/ui/button"
-import { ArrowRight, Play, Shield, Zap, Bot, Phone, MessageSquare, Calendar, CheckCircle2 } from "lucide-react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
+import { Button } from "@/components/ui/button"
 import { CalendlyPopupButton } from "../ui/calendly-popup-button"
+import {
+  ArrowRight,
+  Play,
+  ShieldCheck,
+  Bot,
+  Phone,
+  MessageSquare,
+  Calendar,
+  Workflow,
+  CheckCircle2,
+  Sparkles,
+} from "lucide-react"
+import { cn } from "@/lib/utils"
+
+const workflowNodes = [
+  {
+    id: 0,
+    title: "AI Receptionist",
+    subtitle: "Inbound Voice",
+    status: "Answering call · 0:18",
+    detail: "Qualifying caller & checking calendar availability",
+    icon: Phone,
+    accent: "emerald",
+    badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+    iconBgActive: "bg-emerald-500 text-white shadow-[0_0_24px_rgba(16,185,129,0.55)]",
+    iconBgIdle: "bg-emerald-500/15 text-emerald-400",
+    dotColor: "bg-emerald-400",
+    position: "top-6 left-6",
+  },
+  {
+    id: 1,
+    title: "Omnichannel Chat",
+    subtitle: "WhatsApp · IG · Web",
+    status: "Replied in 1.2s",
+    detail: "Answered pricing question from knowledge base",
+    icon: MessageSquare,
+    accent: "blue",
+    badgeClass: "bg-blue-500/15 text-blue-300 border-blue-500/30",
+    iconBgActive: "bg-blue-500 text-white shadow-[0_0_24px_rgba(59,130,246,0.55)]",
+    iconBgIdle: "bg-blue-500/15 text-blue-400",
+    dotColor: "bg-blue-400",
+    position: "top-6 right-6",
+  },
+  {
+    id: 2,
+    title: "Smart Booking",
+    subtitle: "Calendly + Stripe",
+    status: "Slot Confirmed",
+    detail: "Thursday 2:00 PM locked · invoice link sent",
+    icon: Calendar,
+    accent: "amber",
+    badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    iconBgActive: "bg-amber-500 text-white shadow-[0_0_24px_rgba(245,158,11,0.55)]",
+    iconBgIdle: "bg-amber-500/15 text-amber-400",
+    dotColor: "bg-amber-400",
+    position: "bottom-24 left-6",
+  },
+  {
+    id: 3,
+    title: "CRM & Workflow",
+    subtitle: "HubSpot · Notion",
+    status: "Pipeline Synced",
+    detail: "Lead scored, tagged & owner notified",
+    icon: Workflow,
+    accent: "sky",
+    badgeClass: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+    iconBgActive: "bg-sky-500 text-white shadow-[0_0_24px_rgba(56,189,248,0.55)]",
+    iconBgIdle: "bg-sky-500/15 text-sky-400",
+    dotColor: "bg-sky-400",
+    position: "bottom-24 right-6",
+  },
+]
 
 export function HeroSection() {
-  const heroRef = useRef<HTMLDivElement>(null)
   const [activeWorkflow, setActiveWorkflow] = useState(0)
+  const [paused, setPaused] = useState(false)
 
-  // Cycle through workflow animations
   useEffect(() => {
+    if (paused) return
     const interval = setInterval(() => {
-      setActiveWorkflow((prev) => (prev + 1) % 4)
-    }, 3000)
+      setActiveWorkflow((prev) => (prev + 1) % workflowNodes.length)
+    }, 3200)
     return () => clearInterval(interval)
-  }, [])
+  }, [paused])
 
-  // useEffect(() => {
-  //   const hero = heroRef.current
-  //   if (!hero) return
-
-  //   // const handleMouseMove = (e: MouseEvent) => {
-  //   //   const rect = hero.getBoundingClientRect()
-  //   //   const x = ((e.clientX - rect.left) / rect.width - 0.5) * 20
-  //   //   const y = ((e.clientY - rect.top) / rect.height - 0.5) * 20
-
-  //   //   const cards = hero.querySelectorAll(".floating-card")
-  //   //   cards.forEach((card, index) => {
-  //   //     const element = card as HTMLElement
-  //   //     const factor = (index + 1) * 0.5
-  //   //     element.style.transform = `translate(${x * factor}px, ${y * factor}px)`
-  //   //   })
-  //   // }
-
-  //   hero.addEventListener("mousemove", handleMouseMove)
-  //   return () => hero.removeEventListener("mousemove", handleMouseMove)
-  // }, [])
+  const current = workflowNodes[activeWorkflow]
 
   return (
-    <section
-      // ref={heroRef}
-      className="relative min-h-screen flex items-center justify-center pt-20 pb-16 overflow-hidden"
-    >
-      {/* Gradient Orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-pulse delay-1000" />
+    <section className="relative min-h-screen flex items-center pt-28 pb-20 lg:pt-32 lg:pb-24 overflow-hidden">
+      {/* Ambient Hero Glows */}
+      <div
+        className="pointer-events-none absolute top-12 left-1/4 w-[32rem] h-[32rem] bg-blue-600/15 rounded-full blur-[130px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute bottom-10 right-1/5 w-[26rem] h-[26rem] bg-sky-500/10 rounded-full blur-[120px]"
+        aria-hidden="true"
+      />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Left Content */}
-          <div className="text-center lg:text-left">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6 animate-fade-in">
-              <Shield className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">
-                Enterprise-Grade AI Security
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Column */}
+          <div className="lg:col-span-6 text-center lg:text-left">
+            {/* Eyebrow */}
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] mb-7 animate-fade-in">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+              </span>
+              <ShieldCheck className="w-4 h-4 text-sky-400" />
+              <span className="text-xs sm:text-sm font-medium text-blue-100 tracking-wide">
+                Enterprise-Grade AI Automation
               </span>
             </div>
 
-            {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-foreground leading-tight animate-fade-in-up">
-              <span className="text-balance">Secure. Smart.</span>
-              <br />
-              <span className="text-primary">Automated.</span>
+            {/* Display Headline */}
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] xl:text-[4.35rem] font-extrabold tracking-tight leading-[1.06] text-foreground animate-fade-in-up">
+              <span className="block text-balance">Secure. Smart.</span>
+              <span className="block text-gradient-brand pb-1">Automated.</span>
             </h1>
 
             {/* Subheadline */}
-            <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 text-pretty animate-fade-in-up delay-100">
-              We build intelligent AI assistants and workflow systems that
-              automatically handle calls, chats, bookings, and business
-              operations for your company — 24/7.
+            <p className="mt-6 text-base sm:text-lg lg:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed text-pretty animate-fade-in-up delay-100">
+              We architect intelligent AI receptionists, RAG platforms, and autonomous workflows
+              that handle calls, chats, bookings, and back-office operations — running 24/7 on your
+              own infrastructure.
             </p>
 
-            {/* CTAs */}
-            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fade-in-up delay-200">
-              <CalendlyPopupButton className="rounded-full px-8 group">
-                  Book Call
-                  <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            {/* Primary & Secondary CTAs */}
+            <div className="mt-9 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fade-in-up delay-200">
+              <CalendlyPopupButton className="relative overflow-hidden rounded-full h-12 px-8 text-base font-semibold bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white border border-white/20 shadow-[0_0_36px_-6px_rgba(59,130,246,0.75)] transition-all duration-300 group">
+                <span>Book Strategy Call</span>
+                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </CalendlyPopupButton>
               <Button
                 size="lg"
                 variant="outline"
                 asChild
-                className="rounded-full px-8 group bg-transparent"
+                className="rounded-full h-12 px-7 text-base font-medium bg-white/[0.03] hover:bg-white/[0.08] border-white/15 hover:border-white/30 text-foreground backdrop-blur-md transition-all"
               >
-                <Link href="#how-it-works">
-                  <Play className="mr-2 w-4 h-4" />
-                  See How It Works
+                <Link href="/work">
+                  <Play className="mr-2 w-4 h-4 text-sky-400 fill-sky-400/20" />
+                  Explore Live Work
                 </Link>
               </Button>
             </div>
 
-            {/* Trust Indicators */}
-            <div className="mt-12 flex flex-wrap items-center gap-6 justify-center lg:justify-start animate-fade-in-up delay-300">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <div className="flex -space-x-2">
-                  {[1, 2, 3, 4, 5].map((i) => (
-                    <div
-                      key={i}
-                      className="w-8 h-8 rounded-full bg-muted border-2 border-background flex items-center justify-center text-xs font-medium"
-                    >
-                      {String.fromCharCode(64 + i)}
-                    </div>
-                  ))}
+            {/* Verified Proof Strip */}
+            <div className="mt-11 pt-7 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 animate-fade-in-up delay-300">
+              <div>
+                <div className="font-[family-name:var(--font-mono)] text-xl sm:text-2xl font-semibold text-white">
+                  50+
                 </div>
-                <span>50+ businesses automated</span>
+                <div className="text-xs text-muted-foreground mt-0.5">Businesses automated</div>
+              </div>
+              <div className="border-l border-white/10 pl-4">
+                <div className="font-[family-name:var(--font-mono)] text-xl sm:text-2xl font-semibold text-sky-300">
+                  99.9%
+                </div>
+                <div className="text-xs text-muted-foreground mt-0.5">Production uptime</div>
+              </div>
+              <div className="border-l border-white/10 pl-4">
+                <div className="font-[family-name:var(--font-mono)] text-xl sm:text-2xl font-semibold text-emerald-300">
+                  {"<"}2s
+                </div>
+                <div className="text-xs text-muted-foreground mt-0.5">Avg. AI response</div>
               </div>
             </div>
           </div>
 
-          {/* Right Content - Animated Workflow Visualization */}
-          <div className="relative h-[400px] lg:h-[550px] hidden lg:block">
-            {/* Central AI Hub */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-              {/* Rotating ring */}
-              <div className="absolute inset-0 -m-16 border-2 border-dashed border-primary/20 rounded-full animate-[spin_20s_linear_infinite]" />
-              <div className="absolute inset-0 -m-28 border border-primary/10 rounded-full animate-[spin_30s_linear_infinite_reverse]" />
-              
-              {/* Core hub */}
-              <div className="floating-card relative w-24 h-24 bg-gradient-to-br from-primary to-primary/80 rounded-full shadow-2xl shadow-primary/30 flex items-center justify-center">
-                <Bot className="w-10 h-10 text-primary-foreground" />
-                <div className=" absolute inset-0 rounded-full bg-primary/50 animate-ping" />
-              </div>
-            </div>
-
-            {/* Workflow nodes - positioned around the hub */}
-            {/* Incoming Call Node */}
-            <div 
-              className={`floating-card absolute top-8 left-8 transition-all duration-500 ${activeWorkflow === 0 ? 'scale-110 shadow-xl shadow-primary/20 rounded-full' : 'scale-100'}`}
+          {/* Right Column - Interactive AI Command Hub */}
+          <div className="lg:col-span-6 animate-fade-in-up delay-200">
+            <div
+              className="relative glass-surface rounded-3xl p-5 sm:p-6 overflow-hidden"
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
             >
-              <div className="w-44 bg-card/90 backdrop-blur-xl rounded-xl border border-border shadow-lg p-4">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${activeWorkflow === 0 ? 'bg-green-500' : 'bg-green-500/20'}`}>
-                    <Phone className={`w-5 h-5 ${activeWorkflow === 0 ? 'text-white' : 'text-green-500'}`} />
+              {/* Top Window Header */}
+              <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.08]">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                   </div>
-                  <div>
-                    <div className="text-sm font-semibold text-card-foreground">Incoming Call</div>
-                    <div className="text-xs text-muted-foreground">Auto-answered</div>
-                  </div>
+                  <span className="font-[family-name:var(--font-mono)] text-xs text-muted-foreground">
+                    nyvvo-core · orchestration.live
+                  </span>
                 </div>
-                {activeWorkflow === 0 && (
-                  <div className="flex items-center gap-2 text-xs text-green-500 animate-pulse">
-                    <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                    Processing...
-                  </div>
-                )}
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-medium text-emerald-300">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  Active 24/7
+                </span>
               </div>
-              {/* Connection line to hub */}
-              <svg className="absolute -right-8 top-1/2 w-8 h-2 overflow-visible">
-                <line x1="0" y1="4" x2="32" y2="4" stroke="currentColor" strokeWidth="2" className="text-primary/30" strokeDasharray="4 4" />
-                {activeWorkflow === 0 && (
-                  <circle r="4" fill="currentColor" className="text-primary animate-[moveRight_1s_ease-in-out_infinite]">
-                    <animateMotion dur="1s" repeatCount="indefinite" path="M0,4 L32,4" />
-                  </circle>
-                )}
-              </svg>
-            </div>
 
-            {/* Chat Message Node */}
-            <div 
-              className={`floating-card absolute top-8 right-4 transition-all duration-500 ${activeWorkflow === 1 ? 'scale-110 shadow-xl shadow-primary/20 rounded-full' : 'scale-100'}`}
-            >
-              <div className="w-44 bg-card/90 backdrop-blur-xl rounded-xl border border-border shadow-lg p-4">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${activeWorkflow === 1 ? 'bg-primary' : 'bg-primary/20'}`}>
-                    <MessageSquare className={`w-5 h-5 ${activeWorkflow === 1 ? 'text-white' : 'text-primary'}`} />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-card-foreground">New Message</div>
-                    <div className="text-xs text-muted-foreground">WhatsApp</div>
+              {/* Desktop Spatial Orchestration Canvas */}
+              <div className="relative hidden sm:block h-[390px] rounded-2xl bg-[#030a18]/80 border border-white/[0.06] overflow-hidden">
+                {/* Subtle inner radial glow */}
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(59,130,246,0.18),transparent_60%)]" />
+
+                {/* Connecting SVG Signals */}
+                <svg
+                  className="pointer-events-none absolute inset-0 w-full h-full"
+                  viewBox="0 0 560 390"
+                  fill="none"
+                  preserveAspectRatio="none"
+                >
+                  {/* Paths from 4 corners to center (280, 175) */}
+                  <path
+                    d="M140 85 C210 85, 220 175, 280 175"
+                    stroke={activeWorkflow === 0 ? "#34d399" : "rgba(148,197,255,0.15)"}
+                    strokeWidth={activeWorkflow === 0 ? "2" : "1.25"}
+                    strokeDasharray={activeWorkflow === 0 ? "none" : "4 4"}
+                  />
+                  <path
+                    d="M420 85 C350 85, 340 175, 280 175"
+                    stroke={activeWorkflow === 1 ? "#3b82f6" : "rgba(148,197,255,0.15)"}
+                    strokeWidth={activeWorkflow === 1 ? "2" : "1.25"}
+                    strokeDasharray={activeWorkflow === 1 ? "none" : "4 4"}
+                  />
+                  <path
+                    d="M140 265 C210 265, 220 175, 280 175"
+                    stroke={activeWorkflow === 2 ? "#f59e0b" : "rgba(148,197,255,0.15)"}
+                    strokeWidth={activeWorkflow === 2 ? "2" : "1.25"}
+                    strokeDasharray={activeWorkflow === 2 ? "none" : "4 4"}
+                  />
+                  <path
+                    d="M420 265 C350 265, 340 175, 280 175"
+                    stroke={activeWorkflow === 3 ? "#38bdf8" : "rgba(148,197,255,0.15)"}
+                    strokeWidth={activeWorkflow === 3 ? "2" : "1.25"}
+                    strokeDasharray={activeWorkflow === 3 ? "none" : "4 4"}
+                  />
+                </svg>
+
+                {/* Central Nyvvo Core Hub */}
+                <div className="absolute top-[44%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+                  <div className="absolute w-36 h-36 rounded-full border border-dashed border-blue-400/25 animate-[spin_22s_linear_infinite]" />
+                  <div className="absolute w-48 h-48 rounded-full border border-sky-400/10 animate-[spin_32s_linear_infinite_reverse]" />
+                  <div className="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 via-blue-600 to-sky-500 shadow-[0_0_45px_rgba(59,130,246,0.65)] ring-1 ring-white/30 flex flex-col items-center justify-center">
+                    <Bot className="w-8 h-8 text-white" />
+                    <span className="text-[9px] font-[family-name:var(--font-mono)] uppercase tracking-widest text-blue-100 mt-0.5">
+                      Core
+                    </span>
                   </div>
                 </div>
-                {activeWorkflow === 1 && (
-                  <div className="flex items-center gap-2 text-xs text-primary animate-pulse">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                    Responding...
+
+                {/* 4 Clickable Workflow Cards */}
+                {workflowNodes.map((node) => {
+                  const isActive = activeWorkflow === node.id
+                  const Icon = node.icon
+                  return (
+                    <button
+                      key={node.id}
+                      type="button"
+                      onClick={() => setActiveWorkflow(node.id)}
+                      className={cn(
+                        "absolute w-[198px] text-left rounded-2xl p-3.5 transition-all duration-300 cursor-pointer border backdrop-blur-xl",
+                        node.position,
+                        isActive
+                          ? "bg-[#0c1a38]/95 border-blue-400/50 scale-[1.03] shadow-[0_16px_40px_-12px_rgba(59,130,246,0.45)]"
+                          : "bg-[#071126]/80 border-white/[0.08] hover:border-white/20 opacity-85 hover:opacity-100"
+                      )}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={cn(
+                            "w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300",
+                            isActive ? node.iconBgActive : node.iconBgIdle
+                          )}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-white truncate">
+                            {node.title}
+                          </div>
+                          <div className="text-[11px] text-muted-foreground truncate">
+                            {node.subtitle}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="mt-2.5 flex items-center gap-1.5 text-[11px]">
+                        <span
+                          className={cn(
+                            "w-1.5 h-1.5 rounded-full shrink-0",
+                            node.dotColor,
+                            isActive && "animate-pulse"
+                          )}
+                        />
+                        <span
+                          className={cn(
+                            "font-[family-name:var(--font-mono)] truncate",
+                            isActive ? "text-white/95" : "text-muted-foreground"
+                          )}
+                        >
+                          {node.status}
+                        </span>
+                      </div>
+                    </button>
+                  )
+                })}
+
+                {/* Active Event Ticker inside bottom of canvas */}
+                <div className="absolute bottom-3 left-4 right-4 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3.5 py-2 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Sparkles className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                    <span className="text-xs text-blue-100 truncate">{current.detail}</span>
                   </div>
-                )}
+                  <span className="inline-flex items-center gap-1 text-[11px] font-[family-name:var(--font-mono)] text-emerald-300 shrink-0">
+                    <CheckCircle2 className="w-3 h-3" />
+                    Automated
+                  </span>
+                </div>
               </div>
-            </div>
 
-            {/* Booking Node */}
-            <div 
-              className={`floating-card absolute bottom-20 left-4 transition-all duration-500 ${activeWorkflow === 2 ? 'scale-110 shadow-xl shadow-primary/20 rounded-full' : 'scale-100'}`}
-            >
-              <div className="w-44 bg-card/90 backdrop-blur-xl rounded-xl border border-border shadow-lg p-4">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${activeWorkflow === 2 ? 'bg-amber-500' : 'bg-amber-500/20'}`}>
-                    <Calendar className={`w-5 h-5 ${activeWorkflow === 2 ? 'text-white' : 'text-amber-500'}`} />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-card-foreground">Booking</div>
-                    <div className="text-xs text-muted-foreground">Scheduled</div>
-                  </div>
-                </div>
-                {activeWorkflow === 2 && (
-                  <div className="flex items-center gap-2 text-xs text-amber-500 animate-pulse">
-                    <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                    Confirming...
-                  </div>
-                )}
+              {/* Mobile Compact Stack */}
+              <div className="grid grid-cols-1 gap-2.5 sm:hidden">
+                {workflowNodes.map((node) => {
+                  const Icon = node.icon
+                  const isActive = activeWorkflow === node.id
+                  return (
+                    <button
+                      key={node.id}
+                      type="button"
+                      onClick={() => setActiveWorkflow(node.id)}
+                      className={cn(
+                        "flex items-center justify-between p-3.5 rounded-2xl border text-left transition-all",
+                        isActive
+                          ? "bg-blue-500/15 border-blue-400/40"
+                          : "bg-white/[0.03] border-white/[0.08]"
+                      )}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={cn(
+                            "w-9 h-9 rounded-xl flex items-center justify-center",
+                            isActive ? node.iconBgActive : node.iconBgIdle
+                          )}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <div className="text-sm font-semibold text-white">{node.title}</div>
+                          <div className="text-xs text-muted-foreground">{node.subtitle}</div>
+                        </div>
+                      </div>
+                      <span
+                        className={cn(
+                          "px-2.5 py-1 rounded-full text-[11px] font-[family-name:var(--font-mono)] border",
+                          node.badgeClass
+                        )}
+                      >
+                        {node.status}
+                      </span>
+                    </button>
+                  )
+                })}
               </div>
-            </div>
 
-            {/* Completed Task Node */}
-            <div 
-              className={`floating-card absolute bottom-20 right-8 transition-all duration-500 ${activeWorkflow === 3 ? 'scale-110 shadow-xl shadow-primary/20 rounded-full' : 'scale-100'}`}
-            >
-              <div className="w-44 bg-card/90 backdrop-blur-xl rounded-xl border border-border shadow-lg p-4">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${activeWorkflow === 3 ? 'bg-emerald-500' : 'bg-emerald-500/20'}`}>
-                    <CheckCircle2 className={`w-5 h-5 ${activeWorkflow === 3 ? 'text-white' : 'text-emerald-500'}`} />
+              {/* Telemetry Footer */}
+              <div className="mt-4 grid grid-cols-3 gap-3 pt-4 border-t border-white/[0.08] text-center">
+                <div>
+                  <div className="font-[family-name:var(--font-mono)] text-lg font-semibold text-white">
+                    24.8k
                   </div>
-                  <div>
-                    <div className="text-sm font-semibold text-card-foreground">Task Done</div>
-                    <div className="text-xs text-muted-foreground">Automated</div>
+                  <div className="text-[11px] text-muted-foreground">Tasks / day</div>
+                </div>
+                <div className="border-x border-white/[0.08]">
+                  <div className="font-[family-name:var(--font-mono)] text-lg font-semibold text-emerald-400">
+                    99.9%
                   </div>
+                  <div className="text-[11px] text-muted-foreground">Uptime SLA</div>
                 </div>
-                {activeWorkflow === 3 && (
-                  <div className="flex items-center gap-2 text-xs text-emerald-500 animate-pulse">
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    Completed!
+                <div>
+                  <div className="font-[family-name:var(--font-mono)] text-lg font-semibold text-sky-400">
+                    7 Days
                   </div>
-                )}
-              </div>
-            </div>
-
-            {/* Stats Counter */}
-            <div className="floating-card absolute -bottom-8 left-1/2 -translate-x-1/2 bg-card/90 backdrop-blur-xl rounded-xl border border-border shadow-lg px-6 py-3">
-              <div className="flex items-center gap-6">
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-card-foreground">24.8k</div>
-                  <div className="text-xs text-muted-foreground">Tasks/day</div>
-                </div>
-                <div className="w-px h-10 bg-border" />
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-green-500">99.9%</div>
-                  <div className="text-xs text-muted-foreground">Uptime</div>
-                </div>
-                <div className="w-px h-10 bg-border" />
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-primary">{"<"}2s</div>
-                  <div className="text-xs text-muted-foreground">Response</div>
+                  <div className="text-[11px] text-muted-foreground">Typical Launch</div>
                 </div>
               </div>
             </div>

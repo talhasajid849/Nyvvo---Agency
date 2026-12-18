@@ -8,30 +8,22 @@ interface Node {
   vx: number
   vy: number
   radius: number
-  type: "bot" | "workflow" | "data" | "ai" | "receptionist"
-  rotation: number
-  rotationSpeed: number
+  tone: "blue" | "cyan" | "indigo" | "emerald"
   pulsePhase: number
 }
 
 interface Connection {
   from: number
   to: number
-  progress: number
-  speed: number
   active: boolean
   particles: { progress: number; speed: number }[]
 }
 
-interface FloatingIcon {
-  x: number
-  y: number
-  vx: number
-  vy: number
-  type: "bot" | "phone" | "chat" | "gear" | "brain"
-  scale: number
-  opacity: number
-  rotation: number
+const TONE_MAP: Record<Node["tone"], string> = {
+  blue: "59, 130, 246",
+  cyan: "56, 189, 248",
+  indigo: "129, 140, 248",
+  emerald: "52, 211, 153",
 }
 
 export function AnimatedBackground() {
@@ -44,358 +36,195 @@ export function AnimatedBackground() {
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    let animationId: number
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    let animationId = 0
+    let width = 0
+    let height = 0
     let nodes: Node[] = []
     let connections: Connection[] = []
-    let floatingIcons: FloatingIcon[] = []
     let time = 0
-
-    const resize = () => {
-      canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
-      initNodes()
-    }
+    const mouse = { x: -9999, y: -9999, active: false }
 
     const initNodes = () => {
       nodes = []
       connections = []
-      floatingIcons = []
-      const nodeCount = Math.floor((canvas.width * canvas.height) / 40000)
+      const area = width * height
+      const nodeCount = Math.min(42, Math.max(18, Math.floor(area / 52000)))
+      const tones: Node["tone"][] = ["blue", "blue", "cyan", "indigo", "emerald"]
 
       for (let i = 0; i < nodeCount; i++) {
         nodes.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.2,
-          vy: (Math.random() - 0.5) * 0.2,
-          radius: Math.random() * 3 + 2,
-          type: ["bot", "workflow", "data", "ai", "receptionist"][
-            Math.floor(Math.random() * 5)
-          ] as Node["type"],
-          rotation: Math.random() * Math.PI * 2,
-          rotationSpeed: (Math.random() - 0.5) * 0.02,
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: (Math.random() - 0.5) * 0.16,
+          radius: Math.random() * 1.6 + 1.2,
+          tone: tones[i % tones.length],
           pulsePhase: Math.random() * Math.PI * 2,
         })
       }
 
-      // Create connections between nearby nodes
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const dx = nodes[i].x - nodes[j].x
           const dy = nodes[i].y - nodes[j].y
-          const distance = Math.sqrt(dx * dx + dy * dy)
-          if (distance < 250 && Math.random() > 0.6) {
+          const distance = Math.hypot(dx, dy)
+          if (distance < 260 && Math.random() > 0.55) {
             connections.push({
               from: i,
               to: j,
-              progress: Math.random(),
-              speed: 0.003 + Math.random() * 0.004,
-              active: Math.random() > 0.4,
-              particles: Array.from({ length: 3 }, () => ({
+              active: Math.random() > 0.45,
+              particles: Array.from({ length: 2 }, () => ({
                 progress: Math.random(),
-                speed: 0.002 + Math.random() * 0.003,
+                speed: 0.0018 + Math.random() * 0.0024,
               })),
             })
           }
         }
       }
-
-      // Create floating AI icons
-      const iconCount = Math.floor((canvas.width * canvas.height) / 200000)
-      for (let i = 0; i < iconCount; i++) {
-        floatingIcons.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-          type: ["bot", "phone", "chat", "gear", "brain"][
-            Math.floor(Math.random() * 5)
-          ] as FloatingIcon["type"],
-          scale: 0.6 + Math.random() * 0.4,
-          opacity: 0.15 + Math.random() * 0.15,
-          rotation: Math.random() * Math.PI * 2,
-        })
-      }
     }
 
-    const drawIcon = (icon: FloatingIcon) => {
-      const isDark = document.documentElement.classList.contains("dark")
-      const baseColor = isDark ? "96, 165, 250" : "37, 99, 235"
-      
-      ctx.save()
-      ctx.translate(icon.x, icon.y)
-      ctx.rotate(icon.rotation)
-      ctx.scale(icon.scale, icon.scale)
-      ctx.globalAlpha = icon.opacity
-      ctx.strokeStyle = `rgba(${baseColor}, 0.6)`
-      ctx.lineWidth = 1.5
-      ctx.lineCap = "round"
-      ctx.lineJoin = "round"
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      width = window.innerWidth
+      height = window.innerHeight
+      canvas.width = Math.floor(width * dpr)
+      canvas.height = Math.floor(height * dpr)
+      canvas.style.width = `${width}px`
+      canvas.style.height = `${height}px`
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      initNodes()
+    }
 
-      const size = 24
+    const handleMouseMove = (e: MouseEvent) => {
+      mouse.x = e.clientX
+      mouse.y = e.clientY
+      mouse.active = true
+    }
 
-      switch (icon.type) {
-        case "bot":
-          // Robot head
-          ctx.beginPath()
-          ctx.roundRect(-size / 2, -size / 2 + 4, size, size - 4, 4)
-          ctx.stroke()
-          // Eyes
-          ctx.beginPath()
-          ctx.arc(-size / 4, 0, 3, 0, Math.PI * 2)
-          ctx.arc(size / 4, 0, 3, 0, Math.PI * 2)
-          ctx.stroke()
-          // Antenna
-          ctx.beginPath()
-          ctx.moveTo(0, -size / 2 + 4)
-          ctx.lineTo(0, -size / 2 - 4)
-          ctx.arc(0, -size / 2 - 6, 3, 0, Math.PI * 2)
-          ctx.stroke()
-          break
-
-        case "phone":
-          // Phone receiver
-          ctx.beginPath()
-          ctx.moveTo(-size / 2, -size / 3)
-          ctx.quadraticCurveTo(-size / 2, size / 3, -size / 4, size / 3)
-          ctx.moveTo(size / 2, -size / 3)
-          ctx.quadraticCurveTo(size / 2, size / 3, size / 4, size / 3)
-          ctx.moveTo(-size / 4, size / 3)
-          ctx.lineTo(size / 4, size / 3)
-          ctx.stroke()
-          // Sound waves
-          ctx.beginPath()
-          ctx.arc(0, 0, size / 4, -Math.PI / 4, Math.PI / 4)
-          ctx.moveTo(0, 0)
-          ctx.arc(0, 0, size / 2.5, -Math.PI / 4, Math.PI / 4)
-          ctx.stroke()
-          break
-
-        case "chat":
-          // Chat bubble
-          ctx.beginPath()
-          ctx.roundRect(-size / 2, -size / 2, size, size * 0.7, 4)
-          ctx.stroke()
-          // Tail
-          ctx.beginPath()
-          ctx.moveTo(-size / 4, size * 0.2)
-          ctx.lineTo(-size / 3, size / 2)
-          ctx.lineTo(0, size * 0.2)
-          ctx.stroke()
-          // Dots
-          ctx.beginPath()
-          ctx.arc(-size / 4, -size / 6, 2, 0, Math.PI * 2)
-          ctx.arc(0, -size / 6, 2, 0, Math.PI * 2)
-          ctx.arc(size / 4, -size / 6, 2, 0, Math.PI * 2)
-          ctx.fill()
-          break
-
-        case "gear":
-          // Gear
-          const teeth = 6
-          ctx.beginPath()
-          for (let i = 0; i < teeth * 2; i++) {
-            const angle = (i * Math.PI) / teeth
-            const r = i % 2 === 0 ? size / 2.2 : size / 3
-            const x = Math.cos(angle) * r
-            const y = Math.sin(angle) * r
-            if (i === 0) ctx.moveTo(x, y)
-            else ctx.lineTo(x, y)
-          }
-          ctx.closePath()
-          ctx.stroke()
-          ctx.beginPath()
-          ctx.arc(0, 0, size / 6, 0, Math.PI * 2)
-          ctx.stroke()
-          break
-
-        case "brain":
-          // Brain shape
-          ctx.beginPath()
-          ctx.arc(-size / 4, -size / 6, size / 4, Math.PI * 0.5, Math.PI * 1.5)
-          ctx.arc(size / 4, -size / 6, size / 4, -Math.PI * 0.5, Math.PI * 0.5)
-          ctx.arc(-size / 4, size / 6, size / 4, Math.PI * 0.5, Math.PI * 1.5)
-          ctx.arc(size / 4, size / 6, size / 4, -Math.PI * 0.5, Math.PI * 0.5)
-          ctx.stroke()
-          // Neural connections
-          ctx.beginPath()
-          ctx.moveTo(-size / 4, 0)
-          ctx.lineTo(size / 4, 0)
-          ctx.moveTo(0, -size / 4)
-          ctx.lineTo(0, size / 4)
-          ctx.stroke()
-          break
-      }
-
-      ctx.restore()
+    const handleMouseLeave = () => {
+      mouse.active = false
     }
 
     const drawNode = (node: Node) => {
-      const isDark = document.documentElement.classList.contains("dark")
-      const pulse = Math.sin(time * 0.003 + node.pulsePhase) * 0.3 + 0.7
+      const pulse = Math.sin(time * 0.02 + node.pulsePhase) * 0.25 + 0.75
+      const rgb = TONE_MAP[node.tone]
 
-      ctx.save()
-      ctx.translate(node.x, node.y)
-      ctx.rotate(node.rotation)
+      const mouseDist = mouse.active ? Math.hypot(node.x - mouse.x, node.y - mouse.y) : 9999
+      const boost = mouseDist < 220 ? (1 - mouseDist / 220) * 0.45 : 0
 
-      // Node glow
-      const glowRadius = node.radius * 4 * pulse
-      const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, glowRadius)
-      
-      let color: string
-      if (node.type === "bot") {
-        color = isDark ? "96, 165, 250" : "37, 99, 235"
-      } else if (node.type === "workflow") {
-        color = isDark ? "167, 139, 250" : "124, 58, 237"
-      } else if (node.type === "ai") {
-        color = isDark ? "52, 211, 153" : "16, 185, 129"
-      } else if (node.type === "receptionist") {
-        color = isDark ? "251, 191, 36" : "245, 158, 11"
-      } else {
-        color = isDark ? "147, 197, 253" : "59, 130, 246"
-      }
+      const glowRadius = node.radius * (5 + boost * 4) * pulse
+      const gradient = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, glowRadius)
+      gradient.addColorStop(0, `rgba(${rgb}, ${(0.32 + boost) * pulse})`)
+      gradient.addColorStop(0.5, `rgba(${rgb}, ${0.08 * pulse})`)
+      gradient.addColorStop(1, `rgba(${rgb}, 0)`)
 
-      gradient.addColorStop(0, `rgba(${color}, ${0.4 * pulse})`)
-      gradient.addColorStop(0.5, `rgba(${color}, ${0.1 * pulse})`)
-      gradient.addColorStop(1, `rgba(${color}, 0)`)
-      
       ctx.beginPath()
-      ctx.arc(0, 0, glowRadius, 0, Math.PI * 2)
+      ctx.arc(node.x, node.y, glowRadius, 0, Math.PI * 2)
       ctx.fillStyle = gradient
       ctx.fill()
 
-      // Core node
       ctx.beginPath()
-      ctx.arc(0, 0, node.radius * pulse, 0, Math.PI * 2)
-      ctx.fillStyle = `rgba(${color}, ${0.8 * pulse})`
+      ctx.arc(node.x, node.y, node.radius * pulse, 0, Math.PI * 2)
+      ctx.fillStyle = `rgba(${rgb}, ${(0.7 + boost * 0.3) * pulse})`
       ctx.fill()
 
-      // Inner bright core
       ctx.beginPath()
-      ctx.arc(0, 0, node.radius * 0.4 * pulse, 0, Math.PI * 2)
-      ctx.fillStyle = `rgba(255, 255, 255, ${0.6 * pulse})`
+      ctx.arc(node.x, node.y, node.radius * 0.42, 0, Math.PI * 2)
+      ctx.fillStyle = `rgba(255, 255, 255, ${0.55 * pulse})`
       ctx.fill()
-
-      ctx.restore()
     }
 
     const drawConnection = (conn: Connection) => {
-      const isDark = document.documentElement.classList.contains("dark")
       const from = nodes[conn.from]
       const to = nodes[conn.to]
-      const baseColor = isDark ? "96, 165, 250" : "37, 99, 235"
+      const distance = Math.hypot(to.x - from.x, to.y - from.y)
+      if (distance > 310) return
 
-      // Calculate distance for opacity falloff
-      const dx = to.x - from.x
-      const dy = to.y - from.y
-      const distance = Math.sqrt(dx * dx + dy * dy)
-      const opacity = Math.max(0, 1 - distance / 300)
-
-      // Draw curved connection line
+      const opacity = Math.max(0, 1 - distance / 310)
       const midX = (from.x + to.x) / 2
-      const midY = (from.y + to.y) / 2 - 20
-      
+      const midY = (from.y + to.y) / 2 - 18
+
       ctx.beginPath()
       ctx.moveTo(from.x, from.y)
       ctx.quadraticCurveTo(midX, midY, to.x, to.y)
-      ctx.strokeStyle = `rgba(${baseColor}, ${0.08 * opacity})`
+      ctx.strokeStyle = `rgba(96, 165, 250, ${0.075 * opacity})`
       ctx.lineWidth = 1
       ctx.stroke()
 
-      // Draw animated data particles along the curve
-      if (conn.active) {
+      if (conn.active && !reducedMotion) {
         conn.particles.forEach((particle) => {
           const t = particle.progress
-          // Quadratic bezier formula
           const x = (1 - t) * (1 - t) * from.x + 2 * (1 - t) * t * midX + t * t * to.x
           const y = (1 - t) * (1 - t) * from.y + 2 * (1 - t) * t * midY + t * t * to.y
 
-          // Particle glow
-          const particleGradient = ctx.createRadialGradient(x, y, 0, x, y, 8)
-          particleGradient.addColorStop(0, `rgba(${baseColor}, ${0.8 * opacity})`)
-          particleGradient.addColorStop(0.5, `rgba(${baseColor}, ${0.3 * opacity})`)
-          particleGradient.addColorStop(1, `rgba(${baseColor}, 0)`)
-          
+          const pg = ctx.createRadialGradient(x, y, 0, x, y, 6)
+          pg.addColorStop(0, `rgba(56, 189, 248, ${0.65 * opacity})`)
+          pg.addColorStop(1, "rgba(56, 189, 248, 0)")
+
           ctx.beginPath()
-          ctx.arc(x, y, 8, 0, Math.PI * 2)
-          ctx.fillStyle = particleGradient
+          ctx.arc(x, y, 6, 0, Math.PI * 2)
+          ctx.fillStyle = pg
           ctx.fill()
 
-          // Bright core
           ctx.beginPath()
-          ctx.arc(x, y, 2, 0, Math.PI * 2)
-          ctx.fillStyle = `rgba(255, 255, 255, ${0.9 * opacity})`
+          ctx.arc(x, y, 1.4, 0, Math.PI * 2)
+          ctx.fillStyle = `rgba(255, 255, 255, ${0.85 * opacity})`
           ctx.fill()
         })
       }
     }
 
-    const animate = () => {
+    const renderFrame = () => {
       time++
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.clearRect(0, 0, width, height)
 
-      // Update and draw floating icons (background layer)
-      floatingIcons.forEach((icon) => {
-        icon.x += icon.vx
-        icon.y += icon.vy
-        icon.rotation += 0.002
-
-        // Wrap around edges
-        if (icon.x < -50) icon.x = canvas.width + 50
-        if (icon.x > canvas.width + 50) icon.x = -50
-        if (icon.y < -50) icon.y = canvas.height + 50
-        if (icon.y > canvas.height + 50) icon.y = -50
-
-        drawIcon(icon)
-      })
-
-      // Update and draw connections
       connections.forEach((conn) => {
-        if (conn.active) {
+        if (conn.active && !reducedMotion) {
           conn.particles.forEach((particle) => {
             particle.progress += particle.speed
-            if (particle.progress > 1) {
-              particle.progress = 0
-            }
+            if (particle.progress > 1) particle.progress = 0
           })
-        }
-        if (!conn.active && Math.random() > 0.997) {
+        } else if (!conn.active && Math.random() > 0.998) {
           conn.active = true
         }
         drawConnection(conn)
       })
 
-      // Update and draw nodes
       nodes.forEach((node) => {
-        node.x += node.vx
-        node.y += node.vy
-        node.rotation += node.rotationSpeed
-
-        // Bounce off edges with padding
-        if (node.x < 20 || node.x > canvas.width - 20) node.vx *= -1
-        if (node.y < 20 || node.y > canvas.height - 20) node.vy *= -1
-
+        if (!reducedMotion) {
+          node.x += node.vx
+          node.y += node.vy
+          if (node.x < 16 || node.x > width - 16) node.vx *= -1
+          if (node.y < 16 || node.y > height - 16) node.vy *= -1
+        }
         drawNode(node)
       })
 
-      animationId = requestAnimationFrame(animate)
+      if (!reducedMotion) {
+        animationId = requestAnimationFrame(renderFrame)
+      }
     }
 
     resize()
     window.addEventListener("resize", resize)
-    animate()
+    window.addEventListener("mousemove", handleMouseMove, { passive: true })
+    window.addEventListener("mouseleave", handleMouseLeave)
+    renderFrame()
 
     return () => {
       window.removeEventListener("resize", resize)
+      window.removeEventListener("mousemove", handleMouseMove)
+      window.removeEventListener("mouseleave", handleMouseLeave)
       cancelAnimationFrame(animationId)
     }
   }, [])
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-70"
-      aria-hidden="true"
-    />
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+      <div className="absolute inset-0 bg-grid-pattern opacity-[0.18] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_20%,black,transparent)]" />
+      <canvas ref={canvasRef} className="absolute inset-0 opacity-75" />
+    </div>
   )
 }

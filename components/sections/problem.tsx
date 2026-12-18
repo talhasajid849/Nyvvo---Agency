@@ -8,27 +8,35 @@ import { Clock, PhoneOff, Users, TrendingDown } from "lucide-react"
 const problems = [
   {
     icon: PhoneOff,
+    stat: "85%",
+    statLabel: "Won't call back",
     title: "Missed Calls = Missed Revenue",
     description:
-      "Every unanswered call is a potential customer walking away. Studies show 85% of callers won't call back.",
+      "Every unanswered call is a buyer moving to a competitor. 85% of callers never leave a voicemail or try again.",
   },
   {
     icon: Clock,
-    title: "24/7 Availability is Expensive",
+    stat: "24/7",
+    statLabel: "Coverage gap",
+    title: "Round-the-Clock Staff is Costly",
     description:
-      "Hiring round-the-clock staff costs a fortune. Most businesses can't afford true 24/7 coverage.",
+      "Hiring night and weekend coverage drains margins. Most growing teams cannot sustain true 24/7 human desks.",
   },
   {
     icon: Users,
-    title: "Scaling Support is Hard",
+    stat: "3–6 mo",
+    statLabel: "Ramp time",
+    title: "Scaling Support Breaks Quality",
     description:
-      "As you grow, support costs explode. Training new staff takes months and quality suffers.",
+      "As lead volume grows, support costs spike. Onboarding new staff takes months while response times slip.",
   },
   {
     icon: TrendingDown,
-    title: "Manual Tasks Drain Resources",
+    stat: "15+ hrs",
+    statLabel: "Lost weekly",
+    title: "Manual Tasks Drain Talent",
     description:
-      "Your team spends hours on repetitive tasks that could be automated, reducing productivity.",
+      "Skilled operators waste hours copying CRM notes, chasing confirmations, and answering the same FAQs.",
   },
 ]
 
@@ -37,64 +45,62 @@ export function ProblemSection() {
   const isInView = useInView(sectionRef, { threshold: 0.1 })
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative py-24 lg:py-32 bg-muted/50"
-      id="problem"
-    >
+    <section ref={sectionRef} className="relative py-24 lg:py-32" id="problem">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span
             className={cn(
-              "inline-block text-sm font-medium text-primary mb-4 transition-all duration-700",
-              isInView
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-4"
+              "section-eyebrow mb-5 transition-all duration-700",
+              isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
             The Challenge
           </span>
           <h2
             className={cn(
-              "text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6 transition-all duration-700 delay-100 text-balance",
-              isInView
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-4"
+              "text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-5 transition-all duration-700 delay-100 text-balance",
+              isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            Your Business Never Sleeps. Neither Should Your Support.
+            Your Business Never Sleeps.{" "}
+            <span className="text-gradient-brand">Neither Should Your Support.</span>
           </h2>
           <p
             className={cn(
-              "text-lg text-muted-foreground transition-all duration-700 delay-200 text-pretty",
-              isInView
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-4"
+              "text-base sm:text-lg text-muted-foreground transition-all duration-700 delay-200 text-pretty",
+              isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            Most businesses lose thousands of dollars every month due to missed
-            opportunities, slow response times, and manual processes.
+            Most companies silently lose thousands every month to slow response times,
+            after-hours silence, and fragmented manual workflows.
           </p>
         </div>
 
         {/* Problem Cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
           {problems.map((problem, index) => (
             <div
               key={problem.title}
               className={cn(
-                "group relative p-6 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all duration-500",
-                isInView
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
+                "group relative p-6 rounded-2xl glass-surface glass-surface-hover flex flex-col transition-all duration-500",
+                isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               )}
-              style={{ transitionDelay: `${(index + 3) * 100}ms` }}
+              style={{ transitionDelay: `${(index + 2) * 90}ms` }}
             >
-              <div className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mb-4 group-hover:bg-destructive/20 transition-colors">
-                <problem.icon className="w-6 h-6 text-destructive" />
+              <div className="flex items-start justify-between mb-6">
+                <div className="w-11 h-11 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center group-hover:bg-rose-500/20 transition-colors">
+                  <problem.icon className="w-5 h-5 text-rose-400" />
+                </div>
+                <div className="text-right">
+                  <div className="font-[family-name:var(--font-mono)] text-lg font-semibold text-rose-300">
+                    {problem.stat}
+                  </div>
+                  <div className="text-[11px] text-muted-foreground">{problem.statLabel}</div>
+                </div>
               </div>
-              <h3 className="text-lg font-semibold text-card-foreground mb-2">
+
+              <h3 className="text-lg font-semibold text-card-foreground mb-2.5 leading-snug">
                 {problem.title}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">

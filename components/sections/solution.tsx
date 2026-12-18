@@ -1,42 +1,102 @@
 "use client"
 
 import { useRef } from "react"
+import Link from "next/link"
 import { useInView } from "@/hooks/use-in-view"
 import { cn } from "@/lib/utils"
-import { Bot, Workflow, MessageSquare, Calendar, Phone, Sparkles } from "lucide-react"
+import { Bot, Workflow, MessageSquare, ArrowRight, Check } from "lucide-react"
 
 const features = [
   {
     icon: Bot,
+    tag: "Voice AI",
     title: "AI Receptionists",
-    description: "Intelligent voice agents that answer calls, qualify leads, and book appointments 24/7.",
+    description:
+      "Natural-sounding voice agents that answer inbound calls, qualify callers, and book directly onto your calendar 24/7.",
+    preview: "voice" as const,
   },
   {
     icon: MessageSquare,
+    tag: "Omnichannel",
     title: "Smart Chatbots",
-    description: "Conversational AI that handles customer inquiries across web, WhatsApp, and social media.",
+    description:
+      "Conversational AI deployed across WhatsApp, Instagram, Messenger, and web — trained strictly on your business knowledge.",
+    preview: "chat" as const,
   },
   {
     icon: Workflow,
+    tag: "Orchestration",
     title: "Workflow Automation",
-    description: "Custom automation flows that connect your tools and eliminate repetitive manual tasks.",
+    description:
+      "End-to-end backend pipelines that connect your CRM, payments, email, and internal tools without manual handoffs.",
+    preview: "workflow" as const,
   },
-  // {
-  //   icon: Calendar,
-  //   title: "Booking Systems",
-  //   description: "Automated scheduling that syncs with your calendar and sends confirmations.",
-  // },
-  // {
-  //   icon: Phone,
-  //   title: "Outbound Campaigns",
-  //   description: "AI-powered calling campaigns for follow-ups, reminders, and lead nurturing.",
-  // },
-  // {
-  //   icon: Sparkles,
-  //   title: "Custom AI Solutions",
-  //   description: "Tailored AI systems designed specifically for your unique business processes.",
-  // },
 ]
+
+function FeaturePreview({ type }: { type: "voice" | "chat" | "workflow" }) {
+  if (type === "voice") {
+    return (
+      <div className="mt-6 rounded-xl bg-[#030a18]/90 border border-white/[0.07] p-3.5">
+        <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-2.5">
+          <span className="inline-flex items-center gap-1.5 text-emerald-300 font-[family-name:var(--font-mono)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            Live Call · 00:24
+          </span>
+          <span className="font-[family-name:var(--font-mono)]">HD Voice</span>
+        </div>
+        <div className="flex items-center gap-1 h-7 px-1">
+          {[35, 70, 50, 95, 65, 85, 45, 90, 60, 40, 75, 55, 88, 42, 68, 50].map((h, i) => (
+            <span
+              key={i}
+              className="flex-1 rounded-full bg-gradient-to-t from-blue-500 to-sky-300 opacity-85"
+              style={{
+                height: `${h}%`,
+                animation: `equalizerBar ${0.9 + (i % 4) * 0.25}s ease-in-out infinite`,
+                animationDelay: `${i * 70}ms`,
+              }}
+            />
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  if (type === "chat") {
+    return (
+      <div className="mt-6 rounded-xl bg-[#030a18]/90 border border-white/[0.07] p-3.5 space-y-2 text-[11px]">
+        <div className="flex justify-end">
+          <span className="px-2.5 py-1 rounded-lg rounded-br-none bg-blue-500/20 border border-blue-400/25 text-blue-100">
+            Any slots tomorrow at 2 PM?
+          </span>
+        </div>
+        <div className="flex justify-start">
+          <span className="px-2.5 py-1 rounded-lg rounded-bl-none bg-white/[0.06] border border-white/[0.08] text-muted-foreground">
+            Yes! Reserved 2:00 PM & sent link.
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="mt-6 rounded-xl bg-[#030a18]/90 border border-white/[0.07] p-3.5">
+      <div className="flex items-center justify-between gap-2 text-[11px] font-[family-name:var(--font-mono)]">
+        <span className="px-2 py-1 rounded-md bg-white/[0.05] border border-white/10 text-muted-foreground">
+          Lead In
+        </span>
+        <span className="h-px flex-1 bg-gradient-to-r from-blue-500/50 to-emerald-400/50" />
+        <span className="px-2 py-1 rounded-md bg-blue-500/15 border border-blue-400/30 text-blue-200">
+          AI Enrich
+        </span>
+        <span className="h-px flex-1 bg-gradient-to-r from-blue-400/50 to-emerald-400/60" />
+        <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+          <Check className="w-3 h-3" />
+          CRM
+        </span>
+      </div>
+    </div>
+  )
+}
 
 export function SolutionSection() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -49,7 +109,7 @@ export function SolutionSection() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span
             className={cn(
-              "inline-block text-sm font-medium text-primary mb-4 transition-all duration-700",
+              "section-eyebrow mb-5 transition-all duration-700",
               isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
@@ -57,54 +117,60 @@ export function SolutionSection() {
           </span>
           <h2
             className={cn(
-              "text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6 transition-all duration-700 delay-100 text-balance",
+              "text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-5 transition-all duration-700 delay-100 text-balance",
               isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            AI That Works While You Sleep
+            AI That Works{" "}
+            <span className="text-gradient-brand">While You Sleep</span>
           </h2>
           <p
             className={cn(
-              "text-lg text-muted-foreground transition-all duration-700 delay-200 text-pretty",
+              "text-base sm:text-lg text-muted-foreground transition-all duration-700 delay-200 text-pretty",
               isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            Our intelligent automation platform handles customer interactions,
-            streamlines operations, and scales with your business — automatically.
+            Custom-engineered automation systems wired directly into your stack — handling
+            customer interactions, qualification, and execution automatically.
           </p>
         </div>
 
         {/* Feature Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
           {features.map((feature, index) => (
             <div
               key={feature.title}
               className={cn(
-                "group relative p-6 lg:p-8 rounded-2xl bg-card border border-border hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 transition-all duration-500",
+                "group relative p-7 rounded-2xl glass-surface glass-surface-hover flex flex-col transition-all duration-500",
                 isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               )}
-              style={{ transitionDelay: `${(index + 3) * 100}ms` }}
+              style={{ transitionDelay: `${(index + 2) * 100}ms` }}
             >
-              {/* Icon */}
-              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
-                <feature.icon className="w-7 h-7 text-primary" />
+              <div className="flex items-center justify-between mb-6">
+                <div className="w-12 h-12 rounded-xl bg-blue-500/12 border border-blue-400/25 flex items-center justify-center group-hover:bg-blue-500/20 group-hover:scale-105 transition-all duration-300">
+                  <feature.icon className="w-6 h-6 text-sky-400" />
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-[family-name:var(--font-mono)] text-muted-foreground">
+                  {feature.tag}
+                </span>
               </div>
 
-              {/* Content */}
-              <h3 className="text-xl font-semibold text-card-foreground mb-3">
+              <h3 className="text-xl font-semibold text-card-foreground mb-2.5">
                 {feature.title}
               </h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                 {feature.description}
               </p>
 
-              {/* Hover Arrow */}
-              <div className="mt-4 flex items-center gap-2 text-primary opacity-0 group-hover:opacity-100 translate-x-0 group-hover:translate-x-2 transition-all duration-300">
-                <span className="text-sm font-medium">Learn more</span>
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </div>
+              <FeaturePreview type={feature.preview} />
+
+              <Link
+                href="/work"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-sky-400 hover:text-sky-300 transition-colors"
+              >
+                <span>See production examples</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
           ))}
         </div>
