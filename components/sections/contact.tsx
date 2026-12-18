@@ -1,6 +1,5 @@
-"use client";
+"use client"
 
-<<<<<<< HEAD
 import React, { useRef, useState } from "react"
 import { useInView } from "@/hooks/use-in-view"
 import { cn } from "@/lib/utils"
@@ -9,33 +8,20 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Mail, Phone, MapPin, Send, Loader2, CheckCircle2 } from "lucide-react"
-=======
-import React from "react";
-
-import { useRef, useState } from "react";
-import { useInView } from "@/hooks/use-in-view";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Mail, Phone, MapPin, Send, Loader2 } from "lucide-react";
->>>>>>> d86108e8c54175d18bd4f3255fa6c66c71f4ab3b
 
 declare global {
   interface Window {
-    fbq?: (...args: unknown[]) => void;
+    fbq?: (...args: unknown[]) => void
   }
 }
 
 export function ContactSection() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(sectionRef, { threshold: 0.1 });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const isInView = useInView(sectionRef, { threshold: 0.1 })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSubmitted, setIsSubmitted] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-<<<<<<< HEAD
     e.preventDefault()
     setIsSubmitting(true)
     await new Promise((resolve) => setTimeout(resolve, 1200))
@@ -46,53 +32,22 @@ export function ContactSection() {
 
   return (
     <section ref={sectionRef} className="relative py-24 lg:py-32" id="contact">
-=======
-    e.preventDefault();
-    setIsSubmitting(true);
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    window.fbq?.("track", "Contact");
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-  };
-
-  return (
-    <section
-      ref={sectionRef}
-      className="relative py-24 lg:py-32 bg-muted/50"
-      id="contact"
-    >
->>>>>>> d86108e8c54175d18bd4f3255fa6c66c71f4ab3b
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left Content */}
           <div className="lg:col-span-5">
             <span
               className={cn(
-<<<<<<< HEAD
                 "section-eyebrow mb-5 transition-all duration-700",
                 isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-=======
-                "inline-block text-sm font-medium text-primary mb-4 transition-all duration-700",
-                isInView
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-4",
->>>>>>> d86108e8c54175d18bd4f3255fa6c66c71f4ab3b
               )}
             >
               Get In Touch
             </span>
             <h2
               className={cn(
-<<<<<<< HEAD
                 "text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-5 transition-all duration-700 delay-100 text-balance",
                 isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-=======
-                "text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6 transition-all duration-700 delay-100 text-balance",
-                isInView
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-4",
->>>>>>> d86108e8c54175d18bd4f3255fa6c66c71f4ab3b
               )}
             >
               Let&apos;s Build{" "}
@@ -100,15 +55,8 @@ export function ContactSection() {
             </h2>
             <p
               className={cn(
-<<<<<<< HEAD
                 "text-base sm:text-lg text-muted-foreground mb-9 transition-all duration-700 delay-200 text-pretty leading-relaxed",
                 isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-=======
-                "text-lg text-muted-foreground mb-8 transition-all duration-700 delay-200 text-pretty",
-                isInView
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-4",
->>>>>>> d86108e8c54175d18bd4f3255fa6c66c71f4ab3b
               )}
             >
               Have a workflow bottleneck or custom AI system in mind? Share the details
@@ -120,15 +68,8 @@ export function ContactSection() {
               <a
                 href="mailto:hello@nyvvo.com"
                 className={cn(
-<<<<<<< HEAD
                   "group flex items-center gap-4 p-4 rounded-2xl glass-surface glass-surface-hover transition-all duration-500",
                   isInView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
-=======
-                  "flex items-center gap-4 transition-all duration-700 delay-300",
-                  isInView
-                    ? "opacity-100 translate-x-0"
-                    : "opacity-0 -translate-x-4",
->>>>>>> d86108e8c54175d18bd4f3255fa6c66c71f4ab3b
                 )}
               >
                 <div className="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/25 flex items-center justify-center shrink-0 group-hover:bg-blue-500/25 transition-colors">
@@ -143,68 +84,37 @@ export function ContactSection() {
               </a>
 
               <a
-                href="tel:+1234567890"
+                href="tel:+19179209892"
                 className={cn(
-<<<<<<< HEAD
                   "group flex items-center gap-4 p-4 rounded-2xl glass-surface glass-surface-hover transition-all duration-500 delay-100",
                   isInView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
-=======
-                  "flex items-center gap-4 transition-all duration-700 delay-400",
-                  isInView
-                    ? "opacity-100 translate-x-0"
-                    : "opacity-0 -translate-x-4",
->>>>>>> d86108e8c54175d18bd4f3255fa6c66c71f4ab3b
                 )}
               >
                 <div className="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/25 flex items-center justify-center shrink-0 group-hover:bg-blue-500/25 transition-colors">
                   <Phone className="w-5 h-5 text-sky-400" />
                 </div>
                 <div>
-<<<<<<< HEAD
                   <div className="text-xs text-muted-foreground">Call us</div>
                   <div className="text-sm sm:text-base font-medium text-foreground group-hover:text-sky-300 transition-colors">
-                    +1 (234) 567-890
-                  </div>
-=======
-                  <div className="text-sm text-muted-foreground">Call us</div>
-                  <a
-                    href="tel:+1234567890"
-                    className="font-medium text-foreground hover:text-primary transition-colors"
-                  >
                     +1 (917) 920-9892
-                  </a>
->>>>>>> d86108e8c54175d18bd4f3255fa6c66c71f4ab3b
+                  </div>
                 </div>
               </a>
 
               <div
                 className={cn(
-<<<<<<< HEAD
                   "flex items-center gap-4 p-4 rounded-2xl glass-surface transition-all duration-500 delay-200",
                   isInView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
-=======
-                  "flex items-center gap-4 transition-all duration-700 delay-500",
-                  isInView
-                    ? "opacity-100 translate-x-0"
-                    : "opacity-0 -translate-x-4",
->>>>>>> d86108e8c54175d18bd4f3255fa6c66c71f4ab3b
                 )}
               >
                 <div className="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/25 flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5 text-sky-400" />
                 </div>
                 <div>
-<<<<<<< HEAD
                   <div className="text-xs text-muted-foreground">Headquarters</div>
                   <div className="text-sm sm:text-base font-medium text-foreground">
                     San Francisco, CA · Serving Global Clients
                   </div>
-=======
-                  <div className="text-sm text-muted-foreground">Location</div>
-                  <span className="font-medium text-foreground">
-                    San Francisco, CA
-                  </span>
->>>>>>> d86108e8c54175d18bd4f3255fa6c66c71f4ab3b
                 </div>
               </div>
             </div>
@@ -213,15 +123,8 @@ export function ContactSection() {
           {/* Contact Form */}
           <div
             className={cn(
-<<<<<<< HEAD
               "lg:col-span-7 p-6 sm:p-8 lg:p-10 rounded-3xl glass-surface transition-all duration-700 delay-200",
               isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-=======
-              "p-6 lg:p-8 rounded-2xl bg-card border border-border transition-all duration-700 delay-300",
-              isInView
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-8",
->>>>>>> d86108e8c54175d18bd4f3255fa6c66c71f4ab3b
             )}
           >
             {isSubmitted ? (
@@ -229,20 +132,11 @@ export function ContactSection() {
                 <div className="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(16,185,129,0.25)]">
                   <CheckCircle2 className="w-8 h-8 text-emerald-400" />
                 </div>
-<<<<<<< HEAD
                 <h3 className="text-2xl font-bold text-card-foreground mb-2">
                   Message Received
                 </h3>
                 <p className="text-muted-foreground max-w-sm">
                   Thanks for reaching out. Our team will review your project details and reply within 24 hours.
-=======
-                <h3 className="text-xl font-semibold text-card-foreground mb-2">
-                  Message Sent!
-                </h3>
-                <p className="text-muted-foreground">
-                  Thanks for reaching out. We{"'"}ll get back to you within 24
-                  hours.
->>>>>>> d86108e8c54175d18bd4f3255fa6c66c71f4ab3b
                 </p>
               </div>
             ) : (
@@ -334,5 +228,5 @@ export function ContactSection() {
         </div>
       </div>
     </section>
-  );
+  )
 }
