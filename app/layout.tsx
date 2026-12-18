@@ -101,6 +101,10 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-touch-icon.png",
   },
+  other: {
+    "business-profile-verification":
+      "NgWXNGzedzO4OZuoHpi-05eCCqqMgKLf7J4_sawNLMo",
+  },
 };
 
 const organizationJsonLd = {
@@ -113,14 +117,14 @@ const organizationJsonLd = {
     "Nyvvo builds intelligent AI assistants and workflow systems that automatically handle calls, chats, bookings, and business operations 24/7.",
   email: "hello@nyvvo.com",
   sameAs: ["https://x.com/AiNyvvo"],
-}
+};
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Nyvvo",
   url: "https://nyvvo.com",
-}
+};
 
 export const viewport: Viewport = {
   themeColor: [
@@ -149,7 +153,9 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
         />
         <script
           type="application/ld+json"
