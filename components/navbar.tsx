@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils"
 import { CalendlyPopupButton } from "./ui/calendly-popup-button"
 
 const navItems = [
+  { label: "Marcel", href: "/marcel" },
   { label: "Services", href: "/#services" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Integrations", href: "/#integrations" },
@@ -64,11 +65,13 @@ export function Navbar() {
             <div className="hidden lg:flex items-center gap-1 rounded-full bg-white/[0.03] border border-white/[0.06] px-2 py-1">
               {navItems.map((item) => {
                 const isActive =
-                  item.href === "/work"
-                    ? pathname.startsWith("/work")
-                    : item.href === "/faq"
-                      ? pathname === "/faq"
-                      : false
+                  item.href === "/marcel"
+                    ? pathname === "/marcel"
+                    : item.href === "/work"
+                      ? pathname.startsWith("/work")
+                      : item.href === "/faq"
+                        ? pathname === "/faq"
+                        : false
 
                 return (
                   <Link

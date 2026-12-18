@@ -107,17 +107,21 @@ export function HeroSection() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Column */}
           <div className="lg:col-span-6 text-center lg:text-left">
-            {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] mb-7 animate-fade-in">
+            {/* Flagship Product Spotlight Eyebrow */}
+            <Link
+              href="#marcel"
+              className="group inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-500/10 hover:bg-blue-500/18 border border-blue-400/30 hover:border-blue-400/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] mb-7 animate-fade-in transition-all"
+            >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
               </span>
               <ShieldCheck className="w-4 h-4 text-sky-400" />
               <span className="text-xs sm:text-sm font-medium text-blue-100 tracking-wide">
-                Enterprise-Grade AI Automation
+                Flagship Software: <strong className="text-white">Marcel AI Booking OS</strong>
               </span>
-            </div>
+              <ArrowRight className="w-3.5 h-3.5 text-sky-300 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
 
             {/* Display Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] xl:text-[4.35rem] font-extrabold tracking-tight leading-[1.06] text-foreground animate-fade-in-up">
@@ -144,9 +148,9 @@ export function HeroSection() {
                 asChild
                 className="rounded-full h-12 px-7 text-base font-medium bg-white/[0.03] hover:bg-white/[0.08] border-white/15 hover:border-white/30 text-foreground backdrop-blur-md transition-all"
               >
-                <Link href="/work">
+                <Link href="#marcel">
                   <Play className="mr-2 w-4 h-4 text-sky-400 fill-sky-400/20" />
-                  Explore Live Work
+                  Explore Marcel Software
                 </Link>
               </Button>
             </div>

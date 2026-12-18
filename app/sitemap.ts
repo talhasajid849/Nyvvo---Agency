@@ -6,6 +6,7 @@ const baseUrl = "https://nyvvo.com"
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: { path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }[] = [
     { path: "", changeFrequency: "weekly", priority: 1 },
+    { path: "/marcel", changeFrequency: "weekly", priority: 0.95 },
     { path: "/work", changeFrequency: "monthly", priority: 0.8 },
     ...caseStudies.map((study) => ({
       path: `/work/${study.slug}`,

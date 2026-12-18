@@ -1,6 +1,7 @@
 import { AnimatedBackground } from "@/components/animated-background"
 import { Navbar } from "@/components/navbar"
 import { HeroSection } from "@/components/sections/hero"
+import { MarcelShowcaseSection } from "@/components/sections/marcel-showcase"
 import { ProblemSection } from "@/components/sections/problem"
 import { SolutionSection } from "@/components/sections/solution"
 import { FeaturedWorkSection } from "@/components/sections/featured-work"
@@ -20,6 +21,7 @@ export default function Home() {
       <Navbar />
       <main className="relative z-10">
         <HeroSection />
+        <MarcelShowcaseSection />
         <ProblemSection />
         <SolutionSection />
         <FeaturedWorkSection />
